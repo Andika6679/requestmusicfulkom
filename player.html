@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemutar lagu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap wide">
+    <header class="top">
+      <h1>Pemutar lagu</h1>
+      <span class="conn off" id="conn">Menyambung</span>
+    </header>
+
+    <div class="player-grid">
+      <div style="display:grid;gap:16px;min-width:0">
+        <div class="stage">
+          <div id="ytWrap" hidden><div id="yt"></div></div>
+          <div id="spWrap" hidden><div id="sp"></div></div>
+          <div class="idle" id="idle">
+            <div><h2>Belum ada lagu</h2><p class="small">Minta tamu request lewat alamat di bawah.</p></div>
+          </div>
+        </div>
+        <div class="card" style="display:grid;gap:6px">
+          <div class="eyebrow">Sedang diputar</div>
+          <div id="npTitle" style="font-family:var(--font-head);font-size:1.2rem;overflow-wrap:anywhere">-</div>
+          <div class="small muted" id="npMeta"></div>
+          <div class="small muted" id="spNote" hidden>Lagu Spotify diputar penuh jika browser ini sudah masuk ke akun Spotify. Tanpa itu hanya cuplikan 30 detik.</div>
+        </div>
+        <div class="controls" id="controls" hidden>
+          <button class="btn primary" id="skip" type="button">Lewati lagu</button>
+          <button class="btn danger" id="clear" type="button">Kosongkan antrian</button>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Tamu request lewat</div>
+          <div id="addrs" class="addr" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="qH">
+        <div class="head-row"><h2 id="qH">Antrian</h2><span class="small muted" id="count"></span></div>
+        <ol class="list" id="queue"></ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="gate" id="gate">
+    <div class="card">
+      <h2>Mulai pemutar</h2>
+      <p class="small muted" id="gateMsg">Menyambung ke Firebase...</p>
+      <form id="pinForm" hidden style="display:grid;gap:8px">
+        <div><label for="pin">PIN admin</label><input type="password" id="pin" autocomplete="current-password"></div>
+        <button class="btn" type="submit">Masuk</button>
+      </form>
+      <button class="btn primary" id="start" type="button" hidden>Mulai putar</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
