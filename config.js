@@ -1,10 +1,10 @@
 // Isi bagian firebase dengan konfigurasi proyek Firebase kamu (langkah 5 di README.md).
 window.APP_CONFIG = {
   firebase: {
-    apiKey: 'ISI_DI_SINI',
+    apiKey: '499606238385',
     authDomain: 'ISI_DI_SINI.firebaseapp.com',
-    databaseURL: 'https://ISI_DI_SINI-default-rtdb.asia-southeast1.firebasedatabase.app',
-    projectId: 'ISI_DI_SINI',
+    databaseURL: 'https://coled-6ae80-default-rtdb.firebaseio.com/',
+    projectId: 'coled-6ae80',
     appId: 'ISI_DI_SINI',
   },
 
